@@ -4,19 +4,19 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <meta name="color-scheme" content="dark">
-<title>darkgrid.onion :: tech_occult :: #motherboard_truths (mobile)</title>
-<meta name="description" content="Художественный макет дарк-веб форума с интерактивом.">
+<title>darkgrid.onion :: tech_occult :: #motherboard_truths (mobile, B/W)</title>
+<meta name="description" content="Художественный макет дарк-веб форума в монохроме с CRT-линиями.">
 <style>
   :root{
-    --bg:#080b0d;
-    --surface:#0e1317;
-    --surface-2:#0a0f12;
-    --accent:#41ff88;
-    --accent-dim:#2aa666;
-    --text:#d6efe0;
-    --muted:#86b9a0;
-    --stroke:rgba(65,255,136,.15);
-    --shadow:0 8px 28px rgba(0,0,0,.55), inset 0 0 0 1px rgba(65,255,136,.08);
+    --bg:#0a0a0a;
+    --surface:#121212;
+    --surface-2:#0d0d0d;
+    --accent:#e0e0e0;
+    --accent-dim:#b5b5b5;
+    --text:#f2f2f2;
+    --muted:#9c9c9c;
+    --stroke:rgba(255,255,255,.16);
+    --shadow:0 8px 28px rgba(0,0,0,.55), inset 0 0 0 1px rgba(255,255,255,.08);
     --radius:14px;
     --pad:16px;
   }
@@ -26,18 +26,21 @@
     margin:0;
     font-family: ui-monospace, SFMono-Regular, Menlo, Monaco, "Cascadia Mono", "Segoe UI Mono", Consolas, "Liberation Mono", "Courier New", monospace;
     background:
-      radial-gradient(900px 600px at 100% -10%, rgba(65,255,136,.06), transparent 70%),
-      radial-gradient(800px 500px at 0% 110%, rgba(65,255,136,.05), transparent 70%),
-      linear-gradient(180deg, #0a0d0f, #050708);
+      radial-gradient(900px 600px at 100% -10%, rgba(255,255,255,.06), transparent 70%),
+      radial-gradient(800px 500px at 0% 110%, rgba(255,255,255,.05), transparent 70%),
+      linear-gradient(180deg, #0a0a0a, #050505);
     color:var(--text);
     line-height:1.6;
     -webkit-text-size-adjust:100%;
   }
-  /* CRT lines */
+  /* CRT lines + noise */
   body::before{
     content:""; position:fixed; inset:0; pointer-events:none; z-index:0;
-    background:repeating-linear-gradient(0deg, rgba(255,255,255,.02) 0 1px, transparent 1px 3px);
-    mix-blend-mode:overlay; opacity:.25;
+    background:
+      repeating-linear-gradient(0deg, rgba(255,255,255,.03) 0 1px, transparent 1px 3px),
+      radial-gradient(200px 120px at 20% 10%, rgba(255,255,255,.07), transparent 70%),
+      radial-gradient(200px 120px at 80% 90%, rgba(255,255,255,.06), transparent 70%);
+    mix-blend-mode:overlay; opacity:.35;
   }
 
   .wrap{min-height:100%; display:flex; flex-direction:column}
@@ -45,7 +48,7 @@
     position:sticky; top:0; z-index:9;
     backdrop-filter: blur(8px);
     -webkit-backdrop-filter: blur(8px);
-    background:rgba(8,11,13,.75);
+    background:rgba(10,10,10,.75);
     border-bottom:1px solid var(--stroke);
   }
   .container{max-width:960px; margin:0 auto; padding:10px var(--pad); position:relative}
@@ -53,13 +56,13 @@
     display:flex; align-items:center; gap:10px; color:var(--accent);
     letter-spacing:.05em; font-weight:700; position:relative;
   }
-  .dot{width:10px; height:10px; border-radius:50%; background:var(--accent); box-shadow:0 0 10px var(--accent)}
+  .dot{width:10px; height:10px; border-radius:50%; background:var(--accent); box-shadow:0 0 10px rgba(255,255,255,.7)}
   .badge{margin-left:auto; color:var(--muted); font-size:12px; padding:4px 8px; border:1px solid var(--stroke); border-radius:999px}
   .nav{
     display:flex; gap:10px; padding:8px 0 6px; overflow:auto; -webkit-overflow-scrolling:touch
   }
   .nav a{flex:0 0 auto; text-decoration:none; color:var(--muted); padding:8px 12px; border-radius:10px; border:1px solid var(--stroke)}
-  .nav a:active, .nav a:hover{color:var(--accent); border-color:rgba(65,255,136,.35)}
+  .nav a:active, .nav a:hover{color:var(--accent); border-color:rgba(255,255,255,.35)}
 
   .card{background:var(--surface); border-radius:var(--radius); box-shadow:var(--shadow); overflow:hidden; margin:12px var(--pad)}
   .hdr{padding:14px var(--pad); background:var(--surface-2); border-bottom:1px solid var(--stroke)}
@@ -71,15 +74,15 @@
   .post{
     display:grid; grid-template-columns:56px 1fr; gap:12px;
     padding:14px var(--pad); border-bottom:1px dashed var(--stroke);
-    background:linear-gradient(90deg, rgba(65,255,136,.05), transparent 40%);
+    background:linear-gradient(90deg, rgba(255,255,255,.06), transparent 40%);
   }
   .post:last-child{border-bottom:none}
 
   .avatar{
     width:48px; height:48px; border-radius:10px;
-    background:conic-gradient(from 90deg, rgba(65,255,136,.35), rgba(65,255,136,.07), rgba(65,255,136,.25));
-    box-shadow:inset 0 0 12px rgba(0,0,0,.6), 0 0 12px rgba(65,255,136,.25);
-    border:1px solid rgba(65,255,136,.25);
+    background:conic-gradient(from 90deg, rgba(255,255,255,.35), rgba(255,255,255,.07), rgba(255,255,255,.25));
+    box-shadow:inset 0 0 12px rgba(0,0,0,.6), 0 0 12px rgba(255,255,255,.15);
+    border:1px solid rgba(255,255,255,.25);
   }
   .meta{display:flex; gap:8px; align-items:center; font-size:12px; color:var(--muted); margin-bottom:6px; flex-wrap:wrap}
   .nick{font-weight:700; color:var(--accent)}
@@ -87,37 +90,37 @@
   .id{opacity:.8}
   .content{font-size:16px; white-space:pre-wrap; word-break:break-word}
   pre.code{
-    margin:8px 0 0; padding:12px; background:#06090b; color:var(--text);
+    margin:8px 0 0; padding:12px; background:#0a0a0a; color:var(--text);
     border:1px solid var(--stroke); border-radius:12px; overflow:auto;
   }
   .hex{color:var(--accent-dim)}
 
   .post-tools{display:flex; gap:10px; margin-top:8px; font-size:12px}
   .link{color:var(--muted); text-decoration:none; border:1px solid var(--stroke); padding:4px 8px; border-radius:8px}
-  .link:hover{color:var(--accent); border-color:rgba(65,255,136,.35)}
+  .link:hover{color:var(--accent); border-color:rgba(255,255,255,.35)}
 
   .composer{
-    position:sticky; bottom:0; z-index:8; background:rgba(10,13,15,.92);
+    position:sticky; bottom:0; z-index:8; background:rgba(10,10,10,.92);
     border-top:1px solid var(--stroke); backdrop-filter: blur(6px); -webkit-backdrop-filter: blur(6px);
     padding:10px var(--pad);
   }
   .composer textarea{
     width:100%; min-height:96px; max-height:40vh;
-    background:#050708; color:var(--text);
-    border:1px solid rgba(65,255,136,.22); border-radius:12px;
+    background:#090909; color:var(--text);
+    border:1px solid rgba(255,255,255,.22); border-radius:12px;
     padding:12px; resize:vertical; font-size:16px;
   }
   .actions{display:flex; gap:8px; justify-content:flex-end; padding-top:8px}
-  .btn{background:var(--accent); color:#02240e; border:none; padding:12px 16px; border-radius:12px; font-weight:800; cursor:pointer}
-  .btn.alt{background:#111; color:var(--accent); border:1px solid rgba(65,255,136,.35)}
+  .btn{background:var(--accent); color:#111; border:none; padding:12px 16px; border-radius:12px; font-weight:800; cursor:pointer}
+  .btn.alt{background:#111; color:var(--accent); border:1px solid rgba(255,255,255,.35)}
 
-  /* Glitch animation for logo */
-  .glitch { position: relative; display:inline-block; color:var(--accent); text-shadow:0 0 6px rgba(65,255,136,.55); }
+  /* Glitch animation for logo in grayscale */
+  .glitch { position: relative; display:inline-block; color:var(--accent); text-shadow:0 0 6px rgba(255,255,255,.45); }
   .glitch::before, .glitch::after{
     content:attr(data-text); position:absolute; left:0; top:0; overflow:hidden;
   }
-  .glitch::before{ left:1px; text-shadow:-2px 0 rgba(255,0,0,.35); animation:gl1 2.1s infinite linear alternate-reverse }
-  .glitch::after { left:-1px; text-shadow:2px 0 rgba(0,255,170,.35); animation:gl2 1.8s infinite linear alternate-reverse }
+  .glitch::before{ left:1px; text-shadow:-2px 0 rgba(255,255,255,.35); animation:gl1 2.1s infinite linear alternate-reverse }
+  .glitch::after { left:-1px; text-shadow:2px 0 rgba(255,255,255,.35); animation:gl2 1.8s infinite linear alternate-reverse }
   @keyframes gl1{ 10%{clip-path: inset(0 0 70% 0)} 30%{clip-path: inset(10% 0 40% 0)} 55%{clip-path: inset(30% 0 55% 0)} 80%{clip-path: inset(65% 0 5% 0)} }
   @keyframes gl2{ 15%{clip-path: inset(60% 0 0 0)} 35%{clip-path: inset(35% 0 15% 0)} 60%{clip-path: inset(55% 0 25% 0)} 90%{clip-path: inset(5% 0 65% 0)} }
 
@@ -158,62 +161,47 @@
     </div>
 
     <div class="body" id="threadBody">
-      <!-- Seed posts -->
+      <!-- Seed posts (content preserved) -->
       <section class="post" data-seed="1">
         <div class="avatar" aria-hidden="true"></div>
         <div>
           <div class="meta"><span class="nick">n9tta…</span><span class="role">init user</span><span class="id">03:31 • id:0xA11A</span></div>
           <div class="content">Забавно, что «мать» в компьютере — главная.</div>
-          <div class="post-tools">
-            <a href="#" class="link quote">» quote</a>
-          </div>
+          <div class="post-tools"><a href="#" class="link quote">» quote</a></div>
         </div>
       </section>
-
       <section class="post" data-seed="1">
         <div class="avatar" aria-hidden="true"></div>
         <div>
           <div class="meta"><span class="nick">RootAdmin</span><span class="role">moderator</span><span class="id">03:31 • id:0xB00T</span></div>
           <div class="content">Да, но придумали-то её мужики.</div>
-          <div class="post-tools">
-            <a href="#" class="link quote">» quote</a>
-          </div>
+          <div class="post-tools"><a href="#" class="link quote">» quote</a></div>
         </div>
       </section>
-
       <section class="post" data-seed="1">
         <div class="avatar" aria-hidden="true"></div>
         <div>
           <div class="meta"><span class="nick">n9tta…</span><span class="role">init user</span><span class="id">03:32 • id:0xA11B</span></div>
           <div class="content">Хм… классика — женщины делают, мужики подписываются?</div>
-          <div class="post-tools">
-            <a href="#" class="link quote">» quote</a>
-          </div>
+          <div class="post-tools"><a href="#" class="link quote">» quote</a></div>
         </div>
       </section>
-
       <section class="post" data-seed="1">
         <div class="avatar" aria-hidden="true"></div>
         <div>
           <div class="meta"><span class="nick">RootAdmin</span><span class="role">moderator</span><span class="id">03:32 • id:0xB00F</span></div>
           <div class="content">Не совсем. Мужчины строили железо.</div>
-          <div class="post-tools">
-            <a href="#" class="link quote">» quote</a>
-          </div>
+          <div class="post-tools"><a href="#" class="link quote">» quote</a></div>
         </div>
       </section>
-
       <section class="post" data-seed="1">
         <div class="avatar" aria-hidden="true"></div>
         <div>
           <div class="meta"><span class="nick">n9tta…</span><span class="role">init user</span><span class="id">03:32 • id:0xA11C</span></div>
           <div class="content">А женщины что?</div>
-          <div class="post-tools">
-            <a href="#" class="link quote">» quote</a>
-          </div>
+          <div class="post-tools"><a href="#" class="link quote">» quote</a></div>
         </div>
       </section>
-
       <section class="post" data-seed="1">
         <div class="avatar" aria-hidden="true"></div>
         <div>
@@ -223,23 +211,17 @@
             Ада Лавлейс — первый алгоритм, программистки ENIAC — первая отладка кода,
             Грейс Хоппер — первый компилятор…
           </div>
-          <div class="post-tools">
-            <a href="#" class="link quote">» quote</a>
-          </div>
+          <div class="post-tools"><a href="#" class="link quote">» quote</a></div>
         </div>
       </section>
-
       <section class="post" data-seed="1">
         <div class="avatar" aria-hidden="true"></div>
         <div>
           <div class="meta"><span class="nick">n9tta…</span><span class="role">init user</span><span class="id">03:33 • id:0xA11D</span></div>
           <div class="content">И что, их все знают?</div>
-          <div class="post-tools">
-            <a href="#" class="link quote">» quote</a>
-          </div>
+          <div class="post-tools"><a href="#" class="link quote">» quote</a></div>
         </div>
       </section>
-
       <section class="post" data-seed="1">
         <div class="avatar" aria-hidden="true"></div>
         <div>
@@ -248,12 +230,9 @@
             Вот в том-то и проблема. Их либо забыли, либо упомянули сноской в учебнике,
             пока мужские имена — на обложках.
           </div>
-          <div class="post-tools">
-            <a href="#" class="link quote">» quote</a>
-          </div>
+          <div class="post-tools"><a href="#" class="link quote">» quote</a></div>
         </div>
       </section>
-
       <section class="post" data-seed="1">
         <div class="avatar" aria-hidden="true"></div>
         <div>
@@ -262,12 +241,9 @@
             Получается, история технологий — как компьютер: без матери ничего не заработает,
             но все аплодируют процессору.
           </div>
-          <div class="post-tools">
-            <a href="#" class="link quote">» quote</a>
-          </div>
+          <div class="post-tools"><a href="#" class="link quote">» quote</a></div>
         </div>
       </section>
-
       <section class="post" data-seed="1">
         <div class="avatar" aria-hidden="true"></div>
         <div>
@@ -279,9 +255,7 @@ D09FD180D0BED181D182D0BE20D0B8D0BDD0BED0B3D0B4D0B0
 D0B2D0B0D18E D182D0BE  D187D18C D182D0BE  D0BFD0BED0BBD18C D0B7D1832E</span>
 // Память — тоже устройство. Просто иногда её перезаписывают в чью-то пользу.</pre>
           </div>
-          <div class="post-tools">
-            <a href="#" class="link copy-hex">⧉ copy HEX</a>
-          </div>
+          <div class="post-tools"><a href="#" class="link copy-hex">⧉ copy HEX</a></div>
         </div>
       </section>
     </div>
@@ -319,7 +293,7 @@ previewBtn.addEventListener('click', function(e){
   previewMode = !previewMode;
   previewBtn.textContent = previewMode ? 'editing' : 'preview';
   input.style.opacity = previewMode ? .6 : 1;
-  input.style.outline = previewMode ? '2px dashed rgba(65,255,136,.35)' : 'none';
+  input.style.outline = previewMode ? '2px dashed rgba(255,255,255,.35)' : 'none';
 });
 
 postBtn.addEventListener('click', function(e){
@@ -340,8 +314,8 @@ thread.addEventListener('click', function(e){
     const post = a.closest('.post');
     const nick = post.querySelector('.nick')?.textContent || 'user';
     const text = post.querySelector('.content')?.textContent || '';
-    const quoted = text.split('\n').map(l => '> ' + l).join('\n');
-    input.value = `@${nick}:\n${quoted}\n\n` + input.value;
+    const quoted = text.split('\\n').map(l => '> ' + l).join('\\n');
+    input.value = `@${nick}:\\n${quoted}\\n\\n` + input.value;
     input.focus();
     input.setSelectionRange(input.value.length, input.value.length);
     return;
@@ -381,7 +355,6 @@ function addPost(nick, role, text, mine=false){
   thread.appendChild(section);
   section.scrollIntoView({behavior:'smooth', block:'end'});
 }
-
 </script>
 </body>
 </html>
